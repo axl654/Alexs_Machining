@@ -1,0 +1,154 @@
+Hydrate1234^
+
+
+inputs:
+
+
+
+filename
+width(w)
+height(h)
+cutting depth(cDep)
+pass width(pw)
+cutting direction(cDir(1-6))
+	+ / - / both X
+	+ / - / both Y
+inch/mm(unit)
+feedrate
+speed
+
+
+variables:
+xPos - current x pos
+yPos - current y pos
+
+
+write starting block
+inch/mm
+G54
+G90...
+G0 Z10
+F(feedrate)
+S(speed)
+
+xPos = 0
+yPos = 0
+
+G0 X0 Y0
+
+
+6 cases (cutting direction)
+	cDir(1) +X:
+		yPos = pw
+			loop while yPos < height + pw
+			G0 Y(yPos)
+			G0 Z-(depth)
+			xPos = width + pw
+			G1 X(xPos)
+			G0 Z5
+			xPos = 0
+			G0 X0
+			yPos = yPos + pw
+			loop
+	cDir(2) -X:
+		yPos = pw
+			loop while yPos < h + pw
+			G0 Y(yPos)
+			xPos = w + pw
+			G0 X(xPos)
+			G0 Z-(cDep)
+			xPos = 0
+			G1 X0
+			yPos = yPos + pw
+			G0 Z5
+			loop
+	cDir(3) both X:
+		yPos = pw
+		G0 Z-(cDep)
+		loop while yPos < h + pw
+			G1 Y(yPos)
+			xPos = w + pw
+			G1 X(xPos)
+			yPos = yPos + pw
+			G1 Y(yPos)
+			xPos = 0
+			G1 X0
+			yPos = yPos + pw
+			loop
+	cDir(4) +Y:
+		xPos = pw
+			loop while xPos < w + pw
+			G0 X(xPos)
+			G0 Z-(cDep)
+			yPos = h + pw
+			G1 Y(yPos)
+			G0 Z5
+			yPos = 0
+			G0 Y0
+			xPos = xPos + pw
+			loop
+	cDir(5) -Y:
+		xPos = pw
+			loop while xPos < w + pw
+			G0 X(xPos)
+			yPos = h + pw
+			G0 Y(yPos)
+			G0 Z-(cDep)
+			yPos = 0
+			G1 Y0
+			xPos = xPos + pw
+			loop
+	cDir(6) both Y:
+		xPos = pw
+		G0 Z-(cDep)
+		loop while xPos < w + pw
+			G1 X(xPos)
+			yPos = h + pw
+			G1 Y(yPos)
+			xPos = xPos + pw
+			G1 X(xPos)
+			yPos = 0
+			G1 Y0
+			xPos = xPos + pw
+			loop
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			
+		
+
+
+
+
+
+
+
+
+
+
+
+
+	
